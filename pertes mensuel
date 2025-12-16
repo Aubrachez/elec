@@ -1,0 +1,16 @@
+R = 0.75
+U =  45000 # en Volts
+S = 18e6#Puissance active en Watts
+W = 9e9 # Energie en watt
+T = 31 #Jours
+
+pjm = R/(U**2) * S**2 # Pertes en Watts
+u = W/(S*T*24) # facteur d'utilisation
+pourcent=pjm/S
+Pp = pourcent/3 + u*pourcent*2/3
+pjmax = pjm*100/S
+pj = 1/3*pjmax + 2/3*pjmax*u
+print("pJmax (en kW)",pjm/1000)
+print("pJmax (en % pointe)", pjm*100/S)
+print("pJ (%)",1/3*pjmax + 2/3*pjmax*u)
+print("pJ en kWh/mois", W*pj/100000)
